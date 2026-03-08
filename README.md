@@ -13,8 +13,8 @@ gui.ResetOnSpawn = false
 
 local frame = Instance.new("Frame")
 frame.Parent = gui
-frame.Size = UDim2.new(0,300,0,180)
-frame.Position = UDim2.new(0.5,-150,0.5,-90)
+frame.Size = UDim2.new(0,320,0,230)
+frame.Position = UDim2.new(0.5,-160,0.5,-115)
 frame.BackgroundColor3 = Color3.fromRGB(35,35,35)
 frame.Active = true
 frame.Draggable = true
@@ -31,7 +31,7 @@ title.TextScaled = true
 local valorBox = Instance.new("TextBox")
 valorBox.Parent = frame
 valorBox.Size = UDim2.new(0.8,0,0,35)
-valorBox.Position = UDim2.new(0.1,0,0.25,0)
+valorBox.Position = UDim2.new(0.1,0,0.2,0)
 valorBox.PlaceholderText = "Valor"
 valorBox.TextScaled = true
 
@@ -39,15 +39,23 @@ valorBox.TextScaled = true
 local giveMe = Instance.new("TextButton")
 giveMe.Parent = frame
 giveMe.Size = UDim2.new(0.8,0,0,35)
-giveMe.Position = UDim2.new(0.1,0,0.5,0)
+giveMe.Position = UDim2.new(0.1,0,0.4,0)
 giveMe.Text = "Dar para mim"
 giveMe.TextScaled = true
+
+-- botão tirar dinheiro do meu player
+local takeMe = Instance.new("TextButton")
+takeMe.Parent = frame
+takeMe.Size = UDim2.new(0.8,0,0,35)
+takeMe.Position = UDim2.new(0.1,0,0.55,0)
+takeMe.Text = "Tirar do meu dinheiro"
+takeMe.TextScaled = true
 
 -- botão dar pro player mais próximo
 local giveNearest = Instance.new("TextButton")
 giveNearest.Parent = frame
 giveNearest.Size = UDim2.new(0.8,0,0,35)
-giveNearest.Position = UDim2.new(0.1,0,0.75,0)
+giveNearest.Position = UDim2.new(0.1,0,0.7,0)
 giveNearest.Text = "Dar para jogador próximo"
 giveNearest.TextScaled = true
 
@@ -64,9 +72,7 @@ local function getNearestPlayer()
 
 	for _,plr in pairs(Players:GetPlayers()) do
 		if plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
-			
 			local dist = (plr.Character.HumanoidRootPart.Position - myRoot.Position).Magnitude
-			
 			if dist < shortest then
 				shortest = dist
 				closest = plr
@@ -85,11 +91,19 @@ giveMe.MouseButton1Click:Connect(function()
 	end
 end)
 
+-- tirar dinheiro do meu dinheiro
+takeMe.MouseButton1Click:Connect(function()
+	local v = tonumber(valorBox.Text)
+	if v and dec then
+		-- envia valor positivo para remover
+		dec:FireServer(v)
+	end
+end)
+
 -- dar dinheiro para o mais próximo
 giveNearest.MouseButton1Click:Connect(function()
 	local v = tonumber(valorBox.Text)
 	local target = getNearestPlayer()
-
 	if v and target and transfer then
 		transfer:FireServer(target.Name, v)
 	end
